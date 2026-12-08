@@ -7,9 +7,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # Frontrow
 
 A personal sports dashboard that shows only the teams and players you follow.
-It ships as a website and a native iPhone app. Read the project note first when
-you can reach it: `~/Documents/Projects/personal-os/projects/Frontrow/Frontrow.md`
-(the long version of everything below is in `Frontrow project guide.md` next to it).
+It ships as a website and a native iPhone app. The project notes live outside
+this repo; read them first when you can reach them.
 
 ## Stack
 

@@ -29,7 +29,7 @@ The browser never calls ESPN. It calls `src/app/api/*` route handlers, which cal
 2. Run it twice to rule out a blip. If it fails again, call the URL from `endpoints.ts` directly and compare with what `normalize.ts` expects.
 3. Fix the normalizer or request, and pin the new shape in `e2e/upstream.spec.ts`.
 
-The upstream watch is not in the merge gate, and its schedule is paused (manual runs only). Runbook: `~/Documents/Projects/personal-os/projects/Frontrow/Frontrow upstream watch.md`.
+The upstream watch is not in the merge gate, and its schedule is paused (manual runs only).
 
 ## Check it worked
 
