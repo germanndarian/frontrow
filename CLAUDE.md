@@ -1,13 +1,10 @@
 @AGENTS.md
 
-Before starting, read the project note in the maintainer's personal OS:
-`~/Documents/Projects/personal-os/projects/Frontrow/Frontrow.md`, with the
-current state, what's next and the rules. The full project guide, the security
-notes, the upstream-watch runbook, plans and design specs are in the same
-folder. Read `Frontrow project guide.md` when you need more than this file. New
-docs go there too: this repo keeps only README.md, CLAUDE.md and AGENTS.md.
-Leave the sections marked `<!-- auto -->` alone, because the sync agent
-rewrites them. If you can't reach that folder, the rules that matter are below.
+The project's notes, roadmap and guides live outside this repo; your global
+instructions say where to find them. New docs go there too: this repo keeps
+only README.md, CLAUDE.md and AGENTS.md. Leave the sections marked
+`<!-- auto -->` alone, because the sync agent rewrites them. If you can't reach
+the notes, the rules that matter are below.
 
 # Pull requests and releases
 
