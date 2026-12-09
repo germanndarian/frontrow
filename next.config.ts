@@ -59,11 +59,12 @@ const securityHeaders = [
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
   },
-  // Two years, subdomains included. Vercel serves HTTPS only, so nothing is
-  // locked out by this that wasn't already unreachable.
+  // Two years. The site is served over HTTPS only on frontrow.dariangermann.com;
+  // includeSubDomains covers just *.frontrow.dariangermann.com. No preload: the
+  // preload list takes only registered domains.
   {
     key: "Strict-Transport-Security",
-    value: "max-age=63072000; includeSubDomains; preload",
+    value: "max-age=63072000; includeSubDomains",
   },
   { key: "X-DNS-Prefetch-Control", value: "on" },
 ];

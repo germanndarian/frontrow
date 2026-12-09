@@ -12,7 +12,7 @@
 &nbsp;![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white&style=flat-square)
 &nbsp;![Vercel](https://img.shields.io/badge/Vercel-000?logo=vercel&logoColor=white&style=flat-square)
 
-**[Live demo ↗](https://frontrow-ten.vercel.app)** &nbsp;·&nbsp; the only scores, standings and stats that matter — *yours*.
+**[Live demo ↗](https://frontrow.dariangermann.com)** &nbsp;·&nbsp; the only scores, standings and stats that matter — *yours*.
 
 </div>
 
