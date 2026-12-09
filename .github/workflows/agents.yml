@@ -8,6 +8,7 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
 jobs:
   agents:
+    # Left on the v1 tag on purpose (chosen in #75); our own repo, not a third party.
     uses: germanndarian/agents-ci/.github/workflows/agents.yml@v1
     permissions:
       contents: read
