@@ -116,7 +116,7 @@ change degrades to a placeholder instead of a crash.
 
 `Next.js 16` · `React 19` · `TypeScript` · `Tailwind CSS v4` (OKLCH tokens)
 `Supabase` (Auth · Postgres · RLS) · `TanStack Query` · `Zustand` · `Motion` · `Recharts`
-`Vitest` · `Playwright` · `GitHub Actions` · `Vercel` (Analytics · Speed Insights)
+`Vitest` · `Playwright` · `GitHub Actions` · `Vercel`
 
 </div>
 
@@ -125,7 +125,7 @@ change degrades to a placeholder instead of a crash.
 ```
 src/
   app/
-    layout.tsx              Fonts + providers + Analytics / Speed Insights
+    layout.tsx              Fonts + providers
     page.tsx                Dashboard (auth-gated)
     login/ · setup/         Email auth · four-step onboarding
     settings/               Profile · appearance · dashboard · follows
