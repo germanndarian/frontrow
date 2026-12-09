@@ -56,7 +56,7 @@ final class DeepLinkTests: XCTestCase {
 
     /// The first game on today's board, straight from the app's own API.
     private func todaysGame() throws -> Fixture {
-        let url = URL(string: "https://frontrow-ten.vercel.app/api/scoreboard?leagues=mlb")!
+        let url = URL(string: "https://frontrow.dariangermann.com/api/scoreboard?leagues=mlb")!
         var result: Result<Fixture, Error>?
         let done = expectation(description: "scoreboard")
         URLSession.shared.dataTask(with: url) { data, _, error in

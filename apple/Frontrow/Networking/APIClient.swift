@@ -3,7 +3,7 @@ import Foundation
 /// Talks to the deployed site's /api route handlers — the same ESPN proxy the
 /// website uses, with the same server-side caching and normalisation.
 struct APIClient: Sendable {
-    static let production = URL(string: "https://frontrow-ten.vercel.app/api")!
+    static let production = URL(string: "https://frontrow.dariangermann.com/api")!
 
     /// Points at production unless told otherwise, which is how the simulator
     /// is aimed at a dev server or a PR preview — either as a launch argument

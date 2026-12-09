@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { legacyHostRedirects } from "./src/lib/redirects";
 import { buildSecurityHeaders } from "./src/lib/security-headers";
 
 /** Applied to every response, HTML and API alike. */
@@ -15,6 +16,10 @@ const nextConfig: NextConfig = {
   // The header Next sends by default names the framework and version, which
   // is free reconnaissance for anyone scanning for a known advisory.
   poweredByHeader: false,
+  // Old address -> frontrow.dariangermann.com (production only, see redirects.ts).
+  async redirects() {
+    return legacyHostRedirects(process.env.VERCEL_ENV);
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

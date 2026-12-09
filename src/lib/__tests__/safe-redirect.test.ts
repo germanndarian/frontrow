@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { safeNext } from "@/lib/safe-redirect";
 
-const ORIGIN = "https://frontrow-ten.vercel.app";
+const ORIGIN = "https://frontrow.dariangermann.com";
 
 describe("safeNext", () => {
   it("keeps an ordinary path", () => {
@@ -34,7 +34,7 @@ describe("safeNext", () => {
       null,
     ];
     for (const attempt of attempts) {
-      expect(new URL(ORIGIN + safeNext(attempt)).host).toBe("frontrow-ten.vercel.app");
+      expect(new URL(ORIGIN + safeNext(attempt)).host).toBe("frontrow.dariangermann.com");
     }
   });
 });
