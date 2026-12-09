@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { legacyHostRedirects } from "./src/lib/redirects";
 
 /**
  * Content Security Policy.
@@ -59,12 +60,11 @@ const securityHeaders = [
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
   },
-  // Two years. The site is served over HTTPS only on frontrow.dariangermann.com;
-  // includeSubDomains covers just *.frontrow.dariangermann.com. No preload: the
-  // preload list takes only registered domains.
+  // Two years, subdomains included. Vercel serves HTTPS only, so nothing is
+  // locked out by this that wasn't already unreachable.
   {
     key: "Strict-Transport-Security",
-    value: "max-age=63072000; includeSubDomains",
+    value: "max-age=63072000; includeSubDomains; preload",
   },
   { key: "X-DNS-Prefetch-Control", value: "on" },
 ];
@@ -80,6 +80,10 @@ const nextConfig: NextConfig = {
   // The header Next sends by default names the framework and version, which
   // is free reconnaissance for anyone scanning for a known advisory.
   poweredByHeader: false,
+  // Old address -> frontrow.dariangermann.com (production only, see redirects.ts).
+  async redirects() {
+    return legacyHostRedirects(process.env.VERCEL_ENV);
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
