@@ -41,6 +41,9 @@ describe("security headers", () => {
     expect(h["Cross-Origin-Opener-Policy"]).toBe("same-origin");
     expect(h["Cross-Origin-Resource-Policy"]).toBe("same-origin");
     expect(h["X-DNS-Prefetch-Control"]).toBe("off");
-    expect(h["Permissions-Policy"]).toContain("camera=()");
+    const pp = h["Permissions-Policy"];
+    for (const f of ["camera", "fullscreen", "autoplay", "hid", "midi", "idle-detection", "screen-wake-lock", "xr-spatial-tracking", "publickey-credentials-get", "picture-in-picture", "encrypted-media", "clipboard-read", "local-fonts", "window-management"]) {
+      expect(pp).toContain(`${f}=()`);
+    }
   });
 });

@@ -9,9 +9,10 @@
  *   - the one Supabase project in NEXT_PUBLIC_SUPABASE_URL: auth and the
  *     follows/settings rows, over https and wss. No wildcard on supabase.co.
  *
- * Scripts are `'unsafe-inline'` rather than nonce-based. Accepted by the
- * maintainer on 2026-12-09: Next's inline RSC payload scripts need it unless
- * every page is rendered per request with a nonce. The rest of the policy still
+ * `script-src 'unsafe-inline'`: Next's inline RSC payload scripts need it
+ * unless every page is rendered per request with a nonce, and we don't use
+ * per-request nonces. `style-src 'unsafe-inline'`: React style attributes and
+ * Motion's inline animation styles need it. The rest of the policy still
  * blocks framing, plugins, a rewritten base href, forms posted elsewhere and
  * scripts from any other origin.
  *
@@ -71,11 +72,12 @@ export function buildSecurityHeaders(env: HeaderEnv): { key: string; value: stri
     { key: "X-Content-Type-Options", value: "nosniff" },
     { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
     // Deny every powerful feature the app doesn't use. Sign-in uses redirects,
-    // not popups, and nothing uses fullscreen, so nothing else is needed.
+    // not popups, passkeys or media, so nothing else is needed.
     {
       key: "Permissions-Policy",
       value: [
         "accelerometer",
+        "autoplay",
         "bluetooth",
         "browsing-topics",
         "camera",
@@ -87,6 +89,18 @@ export function buildSecurityHeaders(env: HeaderEnv): { key: string; value: stri
         "payment",
         "serial",
         "usb",
+        "clipboard-read",
+        "encrypted-media",
+        "fullscreen",
+        "hid",
+        "idle-detection",
+        "local-fonts",
+        "midi",
+        "picture-in-picture",
+        "publickey-credentials-get",
+        "screen-wake-lock",
+        "window-management",
+        "xr-spatial-tracking",
       ]
         .map((f) => `${f}=()`)
         .join(", "),
