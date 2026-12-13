@@ -716,14 +716,14 @@ export default function Home() {
           <div className="quote__mark">“</div>
           <blockquote>
             I follow three teams across three leagues and I used to bounce between four apps.
-            Now it&apos;s <span>one tab</span> — scores, stats, and standings, all in my
+            Now it&apos;s <span>one tab</span>: scores, stats, and standings, all in my
             teams&apos; colors.
           </blockquote>
           <div className="quote__by">
-            <span className="av">JM</span>
+            <span className="av">L</span>
             <span className="who">
-              <b>Jordan Mills</b>
-              <small>SEASON-TICKET HOLDER · ATL · WAS · CHI</small>
+              <b>Louis</b>
+              <small>ATL · WAS · CHI</small>
             </span>
           </div>
         </div>
