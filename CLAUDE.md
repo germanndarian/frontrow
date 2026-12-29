@@ -13,7 +13,7 @@ can't reach the notes, the rules that matter are in AGENTS.md.
 - Branch fresh off `origin/main` for every change and never reuse a merged
   branch name. Keep PRs small and single-purpose.
 - Before opening, run the five checks in AGENTS.md "Done means".
-- The author is `germanndarian`, never `ia24a-germannd`. End every commit with
+- The author is `germanndarian`. End every commit with
   a `Co-Authored-By` trailer for the Claude model that wrote it.
 - The title starts with a conventional type (`feat:`, `fix:`, otherwise
   `chore:`, `docs:`, `ci:`, `refactor:`, `test:`, `perf:` or `style:`), then
