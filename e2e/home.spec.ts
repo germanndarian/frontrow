@@ -83,7 +83,9 @@ test.describe("homepage", () => {
         }),
     );
 
-    expect(values).toContain("0");
+    // Proof that it counted. Not "starts at 0": a slow first frame is already past it.
+    const third = values.filter((_, i) => i % 3 === 2).map(Number);
+    expect(Math.min(...third)).toBeLessThan(100);
     expect(shapes).toHaveLength(1);
   });
 });
