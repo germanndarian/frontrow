@@ -73,6 +73,9 @@ test.describe("homepage", () => {
             values.push(...counts.map((c) => c.textContent ?? ""));
             if (counts.every((c) => c.textContent === c.dataset.final)) {
               observer.disconnect();
+              // A figure wider than the final one must not push anything either.
+              for (const c of counts) c.firstElementChild!.textContent = "8888";
+              shapes.add(read());
               resolve({ shapes: [...shapes], values });
             }
           }).observe(band, { subtree: true, childList: true, characterData: true });
