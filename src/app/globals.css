@@ -155,6 +155,15 @@ html[data-appearance="light"] {
     scrollbar-width: thin;
     scrollbar-color: var(--color-surface-3) transparent;
   }
+  /* The page itself scrolls without a bar; scrollers inside it keep theirs. */
+  html {
+    scrollbar-width: none;
+  }
+  /* body too: WebKit styles the page's bar from body before html. */
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
   *::-webkit-scrollbar {
     width: 10px;
     height: 10px;

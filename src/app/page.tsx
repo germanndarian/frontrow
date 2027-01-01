@@ -115,9 +115,8 @@ export default function Home() {
       const band = root.querySelector<HTMLElement>(".statband");
       if (band) {
         const nums = [...band.querySelectorAll<HTMLElement>(".num")].map((el) => {
-          const node = el.firstChild;
-          const text = node && node.nodeType === 3 ? node.textContent?.trim() ?? "" : "";
-          const target = parseInt(text, 10);
+          const node = el.querySelector(".count > span");
+          const target = parseInt(node?.textContent ?? "", 10);
           return { node, target, ok: !isNaN(target) };
         });
         let counted = false;
@@ -331,25 +330,35 @@ export default function Home() {
         <div className="statband__grid">
           <div className="statcell reveal">
             <div className="num">
-              12<span>+</span>
+              {/* data-final holds the box at its finished width while the digits count up */}
+              <span className="count" data-final="12">
+                <span>12</span>
+              </span>
+              <span className="unit">+</span>
             </div>
             <div className="cap">Leagues tracked</div>
           </div>
           <div className="statcell reveal">
             <div className="num">
-              &lt;1<span>s</span>
+              &lt;1<span className="unit">s</span>
             </div>
             <div className="cap">Score updates</div>
           </div>
           <div className="statcell reveal">
             <div className="num">
-              40<span>k</span>
+              <span className="count" data-final="40">
+                <span>40</span>
+              </span>
+              <span className="unit">k</span>
             </div>
             <div className="cap">Games a season</div>
           </div>
           <div className="statcell reveal">
             <div className="num">
-              100<span>%</span>
+              <span className="count" data-final="100">
+                <span>100</span>
+              </span>
+              <span className="unit">%</span>
             </div>
             <div className="cap">Your teams, no noise</div>
           </div>

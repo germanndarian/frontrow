@@ -222,8 +222,13 @@
 .fr-home .statband { padding: 54px 0; }
 .fr-home .statband__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .fr-home .statcell { text-align: center; }
-.fr-home .statcell .num { font-size: clamp(34px, 4.6vw, 52px); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
-.fr-home .statcell .num span { color: var(--accent); }
+.fr-home .statcell .num { font-size: clamp(34px, 4.6vw, 52px); font-weight: 900; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.fr-home .statcell .num .unit { color: var(--accent); }
+/* The hidden copy of the final figure sizes the cell the live one sits in. */
+.fr-home .statcell .count { display: inline-grid; justify-items: end; }
+.fr-home .statcell .count::before { content: attr(data-final); visibility: hidden; }
+.fr-home .statcell .count::before,
+.fr-home .statcell .count > span { grid-area: 1 / 1; }
 .fr-home .statcell .cap { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted); margin-top: 8px; text-transform: uppercase; }
 
 /* ================= features ================= */

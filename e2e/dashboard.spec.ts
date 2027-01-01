@@ -70,4 +70,16 @@ test.describe("dashboard", () => {
     await page.getByRole("tab", { name: "All" }).click();
     expect(errors).toEqual([]);
   });
+
+  test("shows no page scrollbar and still scrolls by wheel and by key", async ({ page }) => {
+    await expect(page.locator("html")).toHaveCSS("scrollbar-width", "none");
+
+    const scrollY = () => page.evaluate(() => window.scrollY);
+    await page.mouse.wheel(0, 600);
+    await expect.poll(scrollY).toBeGreaterThan(0);
+    await page.keyboard.press("Home");
+    await expect.poll(scrollY).toBe(0);
+    await page.keyboard.press("End");
+    await expect.poll(scrollY).toBeGreaterThan(0);
+  });
 });
