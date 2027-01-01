@@ -39,4 +39,53 @@ test.describe("homepage", () => {
     await page.goto("/", { waitUntil: "networkidle" });
     expect(errors).toEqual([]);
   });
+
+  test("shows no page scrollbar and still scrolls by wheel and by key", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    // Headless Chromium hides bars anyway, so the style is what to assert.
+    await expect(page.locator("html")).toHaveCSS("scrollbar-width", "none");
+
+    const scrollY = () => page.evaluate(() => window.scrollY);
+    await page.mouse.wheel(0, 600);
+    await expect.poll(scrollY).toBeGreaterThan(0);
+    await page.keyboard.press("Home");
+    await expect.poll(scrollY).toBe(0);
+    await page.keyboard.press("PageDown");
+    await expect.poll(scrollY).toBeGreaterThan(0);
+  });
+
+  test("counts the stats up without moving what sits beside them", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    // Layout offsets, not bounding boxes: the cells slide in while they count.
+    const { shapes, values } = await page.locator(".statband").evaluate(
+      (band) =>
+        new Promise<{ shapes: string[]; values: string[] }>((resolve) => {
+          const counts = [...band.querySelectorAll<HTMLElement>(".count")];
+          const read = () =>
+            counts
+              .map((c) => `${c.offsetWidth}:${(c.nextElementSibling as HTMLElement).offsetLeft}`)
+              .join(" ");
+          const shapes = new Set([read()]);
+          const values: string[] = [];
+          new MutationObserver((_, observer) => {
+            shapes.add(read());
+            values.push(...counts.map((c) => c.textContent ?? ""));
+            if (counts.every((c) => c.textContent === c.dataset.final)) {
+              observer.disconnect();
+              // A figure wider than the final one must not push anything either.
+              for (const c of counts) c.firstElementChild!.textContent = "8888";
+              shapes.add(read());
+              resolve({ shapes: [...shapes], values });
+            }
+          }).observe(band, { subtree: true, childList: true, characterData: true });
+          band.scrollIntoView();
+        }),
+    );
+
+    // Proof that it counted. Not "starts at 0": a slow first frame is already past it.
+    const third = values.filter((_, i) => i % 3 === 2).map(Number);
+    expect(Math.min(...third)).toBeLessThan(100);
+    expect(shapes).toHaveLength(1);
+  });
 });
